@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #764ba2;
+            border-radius: 2px;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .certificate-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .certificate-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2em;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .certificate-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .certificate-info {
+            padding: 25px;
+        }
+
+        .certificate-info h3 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .certificate-info p {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .certificate-date {
+            color: #999;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .certificate-badge {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid #f0f0f0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .project-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #764ba2;
+        }
+
+        /* Modal for viewing certificate images */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: zoomIn 0.3s;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #667eea;
+        }
+
+        .upload-instructions {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .upload-instructions p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .upload-instructions strong {
+            color: #667eea;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: translate(-50%, -50%) scale(0.8); }
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .section h2 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 40px 20px;
+            }
+
+            header {
+                padding: 40px 20px;
+            }
+
+            .certificates-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .close-modal {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Zeyad Mohamed Shoban</h1>
+            <p>Godot Game Developer | Charecter Designer | Website Developer</p>
+        </header>
+
+        <div class="content">
+            <!-- Certificates Section -->
+            <div class="section">
+                <h2>Certificates</h2>
+
+                <div class="certificates-grid">
+                    <!-- Certificate 3 (2025-12-19) -->
+                    <div class="certificate-card" onclick="openModal('cert3')">
+                        <div class="certificate-image">
+                            <img id="cert3" src="photo (1).png" alt="Huawei: Information Representation">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Information Representation and Data Organization</h3>
+                            <p>Huawei ICT Academy — course completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-19</span>
+                            <p class="certificate-date">Certificate Code: ICT20251219001194</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 9 (2025-12-19) -->
+                    <div class="certificate-card" onclick="openModal('cert9')">
+                        <div class="certificate-image">
+                            <img id="cert9" src="photo (7).png" alt="CRA: Information Representation">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Information Representation and Data Organization (CRA Training Program)</h3>
+                            <p>CRA Training — Huawei ICT Academy program completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-19</span>
+                            <p class="certificate-date">Certificate Code: ICTCRA20251219001194</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 4 (2025-12-17) -->
+                    <div class="certificate-card" onclick="openModal('cert4')">
+                        <div class="certificate-image">
+                            <img id="cert4" src="photo (2).png" alt="Huawei: Data Management">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Data Management and Analytics</h3>
+                            <p>Huawei ICT Academy — course completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-17</span>
+                            <p class="certificate-date">Certificate Code: ICT20251217002188</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 8 (2025-12-17) -->
+                    <div class="certificate-card" onclick="openModal('cert8')">
+                        <div class="certificate-image">
+                            <img id="cert8" src="photo (6).png" alt="CRA: Data Management & Analysis">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Data Management and Analysis (CRA Training Program)</h3>
+                            <p>CRA Training — Huawei ICT Academy program completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-17</span>
+                            <p class="certificate-date">Certificate Code: ICTCRA20251217002188</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 2 (2025-12-14) -->
+                    <div class="certificate-card" onclick="openModal('cert2')">
+                        <div class="certificate-image">
+                            <img id="cert2" src="photo.png" alt="Huawei: Cloud Computing">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Development and Basic Concepts of Cloud Computing</h3>
+                            <p>Huawei ICT Academy — course completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-14</span>
+                            <p class="certificate-date">Certificate Code: ICT20251214001172</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 7 (2025-12-14) -->
+                    <div class="certificate-card" onclick="openModal('cert7')">
+                        <div class="certificate-image">
+                            <img id="cert7" src="photo (5).png" alt="CRA: Cloud Basics">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Cloud Basics: Development and Basic Concepts (CRA Training Program)</h3>
+                            <p>CRA Training — Huawei ICT Academy program completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-14</span>
+                            <p class="certificate-date">Certificate Code: ICTCRA20251214001172</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 5 (2025-12-12) -->
+                    <div class="certificate-card" onclick="openModal('cert5')">
+                        <div class="certificate-image">
+                            <img id="cert5" src="photo (3).png" alt="Huawei: Overview of AI">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Overview of AI</h3>
+                            <p>Huawei ICT Academy — course completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-12</span>
+                            <p class="certificate-date">Certificate Code: ICT20251212027585</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 6 (2025-12-12) -->
+                    <div class="certificate-card" onclick="openModal('cert6')">
+                        <div class="certificate-image">
+                            <img id="cert6" src="photo (4).png" alt="CRA: AI Basic">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>AI Basic: Overview of AI (CRA Training Program)</h3>
+                            <p>CRA Training — Huawei ICT Academy program completion.</p>
+                            <span class="certificate-date">Issue Date: 2025-12-12</span>
+                            <p class="certificate-date">Certificate Code: ICTCRA20251212027581</p>
+                        </div>
+                    </div>
+
+                    <!-- Certificate 1 (2025-09) -->
+                    <div class="certificate-card" onclick="openModal('cert1')">
+                        <div class="certificate-image">
+                            <img id="cert1" src="certificate_DEMI2-S-83210.png" alt="DEMI Certificate">
+                        </div>
+                        <div class="certificate-info">
+                            <h3>Digital Egypt Marvels Initiative (DEMI - Level 6)</h3>
+                            <p>Batch (2) — Completion certificate for the DEMI program.</p>
+                            <span class="certificate-date">Issued: Sep. 2025</span>
+                            <!-- no code visible on image -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div class="section">
+                <h2>Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <h3>Eternal strife</h3>
+                        <p>A full rpg game made in godot.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Godot</span>
+                            <span class="tag">GDScript</span>
+                        </div>
+                        <a href="https://zeyad-shoban.itch.io/eternal-strife" class="project-link" target="_blank" rel="noopener noreferrer">View Project →</a>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Portfolio website</h3>
+                        <p>A personal portfolio website to showcase my skills, projects, and experience.</p>
+                        <div class="tech-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <a href="#" class="project-link">View Project →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing full-size certificate images -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        function openModal(imgId) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const img = document.getElementById(imgId);
+            
+            if (!img) return;
+            modal.style.display = 'block';
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal when pressing ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
